@@ -1,0 +1,24 @@
+backend/data/
+node_modules/
+**/node_modules/
+**/target/
+apps/desktop/dist/
+apps/mobile/www/
+apps/browser-extension/dist/
+.env
+*.pem
+*.key
+
+# Never commit local vault data, credentials, or exported private proofs.
+.env.*
+!.env.example
+sentry-encrypted-*.json
+sentry-server-backup.json
+sentry-private-proof.json
+sentry-backup*.json
+*.p12
+*.pfx
+.DS_Store
+.venv/
+__pycache__/
+.pytest_cache/
