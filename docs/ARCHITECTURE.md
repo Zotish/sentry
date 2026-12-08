@@ -1,0 +1,9 @@
+# Architecture v0.2.1
+
+Single responsive frontend (`apps/web/index.html`, `app.mjs`, `model.mjs`, `crypto.mjs`, `icons.mjs`, `app.css`). The encrypted records are the sole data source for vault, home, identity, developer and security views. No legacy prototype or parallel lab workspace is shipped. `model.mjs` implements record metadata, filtering, grouping, findings, merge and sync functions. `crypto.mjs` retains v0.1 authenticated envelope format, PBKDF2-SHA256 (600,000 iterations), AES-256-GCM, random salts/nonces, private salted integrity proof. Only ciphertext is persisted; decrypted records and local signing key exist in the unlocked session. Clipboard, DOM and memory remain sensitive. Auto-lock and background lock clear the rendered vault and session state, not guaranteed memory zeroization.
+
+The Go API accepts versioned opaque encrypted envelopes authenticated by a random bearer capability, with local file persistence and optimistic revision checks. It binds loopback and rejects other hosts/origins. CSP does not allow inline scripts. No production authentication, public deployment, automatic multi-device sync or live DB is implemented. The PostgreSQL schema/ERD and Solidity registry are target integration assets. Blockchain proofs are local and are not submitted to a network.
+
+Native bundles use the same client files; native keystore, OS autofill and platform distribution are separate work. MV3 extension has no host permissions. `npm run bundle` regenerates these assets. All platform builds require separate verification before release.
+
+Mobile modal dialogs are anchored above the real bottom navigation (8px gap, including device safe area). The backdrop excludes the navigation. The native modal focus trap is preserved; background navigation is inactive until the dialog closes. Desktop dialogs remain centered.

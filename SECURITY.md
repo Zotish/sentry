@@ -1,0 +1,10 @@
+# Security and release limitations
+
+Sentry v0.2.1 is a local development application, **not an audited or production-ready password manager**. Use invented test credentials only. Do not deploy the local backend publicly, connect real wallets, or import genuine passwords/private keys.
+
+- Client-side AES-256-GCM with fresh salts/nonces and authenticated versioned metadata. PBKDF2-SHA256 600,000 iterations is retained for compatibility; Argon2id, key hierarchy and device-specific review are pending.
+- Browser localStorage holds ciphertext plus a random sync bearer capability. The Go server stores ciphertext and a capability hash. There is no multi-user account identity service. LocalStorage is not a secure enclave; malicious scripts, browser extensions, compromised devices or a malicious server-delivered client can compromise the vault.
+- CSP blocks inline JavaScript in web and platform shell. Styles use inline-compatible CSP. No third-party runtime resources. Do not weaken CSP or expose ports publicly. Multi-tab concurrent writes, rollback attacks, browser memory zeroization, OS-level secure storage, clipboard handling and supply-chain risk need further security work.
+- Backup restoration is replacement, not a trusted recovery protocol. Passphrase loss can cause permanent access loss. Imported encrypted files are merged locally; exported files have no revocation or expiry. File sharing is not recipient-authenticated network sharing.
+- Session activity is not a durable, tamper-proof audit trail. Local signing identity is ephemeral; integrity proof is only a commitment to an encrypted snapshot, not proof of public blockchain finality or credential security.
+- Before any real-data use: threat modeling, independent crypto/key-management review, native and extension hardening, full authentication, recovery, recipient key exchange, rate limiting, secure server/storage configuration, full browser/platform E2E and independent security audit/remediation. No certification is claimed.

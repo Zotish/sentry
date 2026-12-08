@@ -84,7 +84,32 @@ See [mobile review screenshot](docs/previews/mobile-review.png) and [desktop rev
 3. Do not add a README, `.gitignore`, or license on GitHub; this project already contains its files. Create the empty repository.
 4. Copy its HTTPS clone URL. Do not include a password or access token in that URL.
 
-### B. Initialize, review, commit and push
+### B. Existing repository (including one with a README commit)
+
+Use a **fresh clone** to preserve existing Git history. For the current repository, extract `Sentry_v0.2.1_GitHub_Source.zip` in Downloads, then run:
+
+```sh
+cd ~/Downloads
+git clone https://github.com/Zotish/sentry.git sentry
+rsync -a --exclude='.git/' Sentry_Project_v0.2.1/ sentry/
+cd sentry
+git status --short --ignored
+git add .
+git diff --cached --stat
+git diff --cached --name-only
+```
+
+Use a newly extracted source folder, not a working directory containing vault data. Stop if the clone fails or the destination already exists; do not copy into an unknown repository. Review the staged file list and contents for secrets. Keep all private exports outside the checkout. `.gitignore` only protects untracked files that match its rules; it cannot detect all secrets or remove previously committed ones. A public repository exposes its source to everyone. Consider changing visibility to Private before publishing.
+
+```sh
+git commit -m "Add Sentry v0.2.1 application source"
+git push -u origin main
+```
+
+No force push is needed. If authentication is required, sign in through the supported GitHub credential flow. Never put tokens in commands or repository files. If the remote changed in the meantime, inspect and integrate its changes before pushing.
+
+### B2. Completely empty repository (alternative)
+
 
 From the extracted project root, which is not already a Git checkout:
 
@@ -138,7 +163,7 @@ tests/                   Core and UI regression tests
 .github/workflows/       Core continuous integration
 ```
 
-Modify `apps/web/` rather than generated platform copies. `npm run bundle` regenerates `apps/desktop/dist`, `apps/mobile/www`, and `apps/browser-extension/dist` from the canonical web source. Keep generated assets out of Git; the downloadable ZIP includes them for local review.
+Modify `apps/web/` rather than generated platform copies. `npm run bundle` regenerates `apps/desktop/dist`, `apps/mobile/www`, and `apps/browser-extension/dist` from the canonical web source. Keep generated assets out of Git; the GitHub source ZIP excludes them; run the bundle command to regenerate them.
 
 ## 7. Optional platform/deployment development
 

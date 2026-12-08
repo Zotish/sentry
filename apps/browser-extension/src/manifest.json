@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Sentry",
+  "version": "0.2.1",
+  "description": "Local encrypted vault. No website access or autofill.",
+  "action": {
+    "default_popup": "index.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

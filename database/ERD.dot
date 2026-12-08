@@ -1,0 +1,10 @@
+digraph ERD {
+ graph [rankdir=LR, bgcolor="white", pad=0.25, nodesep=0.5, ranksep=0.8, fontname="Arial", labelloc=t, label="Sentry — target PostgreSQL schema", fontsize=20];
+ node [shape=plain, fontname="Arial", fontsize=11];
+ edge [fontname="Arial", color="#186e5f", fontsize=10];
+ vault [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#186e5f"><TR><TD BGCOLOR="#153732"><FONT COLOR="white"><B>vaults</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK  id · varchar(24)</TD></TR><TR><TD ALIGN="LEFT">access_token_hash · bytea</TD></TR><TR><TD ALIGN="LEFT">revision · bigint</TD></TR><TR><TD ALIGN="LEFT">envelope · jsonb (ciphertext)</TD></TR><TR><TD ALIGN="LEFT">updated_at · timestamptz</TD></TR></TABLE>>];
+ device [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#186e5f"><TR><TD BGCOLOR="#153732"><FONT COLOR="white"><B>vault_devices</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK  id · uuid</TD></TR><TR><TD ALIGN="LEFT">FK  vault_id · varchar(24)</TD></TR><TR><TD ALIGN="LEFT">public_key · bytea</TD></TR><TR><TD ALIGN="LEFT">revoked_at · timestamptz</TD></TR><TR><TD ALIGN="LEFT">created_at · timestamptz</TD></TR></TABLE>>];
+ proof [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#186e5f"><TR><TD BGCOLOR="#153732"><FONT COLOR="white"><B>integrity_proofs</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK  id · uuid</TD></TR><TR><TD ALIGN="LEFT">UQ  commitment · bytea</TD></TR><TR><TD ALIGN="LEFT">created_at · timestamptz</TD></TR><TR><TD ALIGN="LEFT">network · text</TD></TR><TR><TD ALIGN="LEFT">receipt_ref · text</TD></TR></TABLE>>];
+ vault -> device [label="1 : 0..n"];
+ {rank=same; device; proof}
+}

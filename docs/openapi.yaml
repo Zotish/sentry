@@ -1,0 +1,86 @@
+openapi: 3.1.0
+info:
+  title: Sentry local lab API
+  version: 0.1.0
+  description: Local, single-device ciphertext snapshots. Not a production identity service.
+servers:
+  - url: http://localhost:8080
+paths:
+  /api/v1/health:
+    get:
+      operationId: health
+      responses:
+        '200':
+          description: Local server is running
+  /api/v1/vaults/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: {type: string, pattern: '^[A-Za-z0-9_-]{24}$'}
+    get:
+      operationId: getEncryptedVault
+      security: [{capability: []}]
+      responses:
+        '200':
+          description: Opaque encrypted envelope
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Envelope'}
+        '401': {description: Missing or invalid capability}
+        '403': {description: Nonlocal host or cross-origin request}
+        '404': {description: Vault unavailable or capability mismatch}
+    put:
+      operationId: putEncryptedVault
+      security: [{capability: []}]
+      description: expectedRevision=0 creates a new workspace. Updates must advance revision; stale writes return 409. Capability is a random 32-byte URL-safe token, not a master password or decryption key.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [expectedRevision, envelope]
+              properties:
+                expectedRevision: {type: integer, minimum: 0, maximum: 1000000000}
+                envelope: {$ref: '#/components/schemas/Envelope'}
+      responses:
+        '200':
+          description: Stored revision
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [revision]
+                properties:
+                  revision: {type: integer}
+        '400': {description: Invalid envelope or revision}
+        '401': {description: Missing or invalid capability}
+        '403': {description: Nonlocal host or cross-origin request}
+        '404': {description: Vault unavailable or capability mismatch}
+        '409': {description: Revision conflict}
+        '415': {description: JSON required}
+        '500': {description: Storage unavailable}
+components:
+  securitySchemes:
+    capability: {type: http, scheme: bearer}
+  schemas:
+    Envelope:
+      type: object
+      additionalProperties: false
+      required: [version, id, revision, kdf, iv, ciphertext]
+      properties:
+        version: {type: integer, const: 1}
+        id: {type: string, pattern: '^[A-Za-z0-9_-]{24}$'}
+        revision: {type: integer, minimum: 1, maximum: 1000000000}
+        kdf:
+          type: object
+          additionalProperties: false
+          required: [name, iterations, salt]
+          properties:
+            name: {type: string, const: PBKDF2-SHA256}
+            iterations: {type: integer, const: 600000}
+            salt: {type: string, description: '16 bytes, unpadded base64url'}
+        iv: {type: string, description: '12 bytes, unpadded base64url'}
+        ciphertext: {type: string, description: 'AES-GCM ciphertext and tag; max decoded size 1500000 bytes; unpadded base64url'}

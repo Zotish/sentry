@@ -1,0 +1,21 @@
+erDiagram
+ VAULTS ||--o{ VAULT_DEVICES : authorizes
+ VAULTS {
+  varchar id PK
+  bytea access_token_hash
+  bigint revision
+  jsonb envelope
+  timestamptz updated_at
+ }
+ VAULT_DEVICES {
+  uuid id PK
+  varchar vault_id FK
+  bytea public_key
+  timestamptz revoked_at
+ }
+ INTEGRITY_PROOFS {
+  uuid id PK
+  bytea commitment UK
+  text network
+  text receipt_ref
+ }

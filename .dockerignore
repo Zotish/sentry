@@ -1,0 +1,13 @@
+.git
+backend/data
+**/node_modules
+**/target
+apps/desktop/dist
+apps/mobile/www
+apps/browser-extension/dist
+
+.venv
+.env*
+**/sentry-encrypted-*.json
+**/sentry-server-backup.json
+**/sentry-private-proof.json

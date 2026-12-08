@@ -1,0 +1,12 @@
+{
+  "name": "sentry",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "bundle": "node scripts/bundle-platforms.mjs",
+    "start": "cd backend && go run ./cmd/sentry -web ../apps/web",
+    "test:integration": "node scripts/integration.mjs"
+  },
+  "version": "0.2.1"
+}
